@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDB to Excel</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d6f42'/%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='white' stroke-width='2'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>MDB to Excel</h1>
+        <p class="subtitle">
+          Open an Access database (.mdb / .accdb), browse its tables, and export them as .xlsx files.
+          Everything runs in your browser. Your file is never uploaded.
+        </p>
+      </header>
+
+      <section id="drop-zone" class="drop-zone" tabindex="0" role="button"
+               aria-describedby="drop-help">
+        <p><strong>Drop a .mdb file here</strong> or click to choose one</p>
+        <p id="drop-help" class="muted">Supports Access 97 through 2019 (.mdb, .accdb)</p>
+        <input id="file-input" type="file" accept=".mdb,.accdb" hidden />
+      </section>
+
+      <form id="password-form" class="password-form" hidden>
+        <label for="password">This database is password protected. Password:</label>
+        <input id="password" type="password" autocomplete="off" />
+        <button type="submit">Open</button>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section id="results" hidden>
+        <div class="toolbar">
+          <h2 id="file-name"></h2>
+          <label class="checkbox">
+            <input id="show-system" type="checkbox" /> Show system tables
+          </label>
+          <button id="download-all" type="button" class="primary">Download all (.zip)</button>
+        </div>
+
+        <table class="tables-list">
+          <thead>
+            <tr>
+              <th scope="col">Table</th>
+              <th scope="col" class="num">Rows</th>
+              <th scope="col" class="num">Columns</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="tables-body"></tbody>
+        </table>
+
+        <section id="preview" hidden>
+          <h3 id="preview-title"></h3>
+          <p id="preview-note" class="muted"></p>
+          <div class="preview-scroll">
+            <table id="preview-table" class="preview-table"></table>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
